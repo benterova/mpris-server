@@ -355,6 +355,14 @@ impl Player {
         self.server.run()
     }
 
+    /// Returns the connection that owns the player's bus name, to serve
+    /// interfaces beside those of MPRIS.
+    #[cfg(feature = "unstable")]
+    #[inline]
+    pub fn connection(&self) -> &zbus::Connection {
+        self.server.connection()
+    }
+
     pub fn connect_raise(&self, cb: impl Fn(&Self) + 'static) {
         self.server.imp().raise_cbs.borrow_mut().push(Box::new(cb));
     }
